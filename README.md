@@ -1,8 +1,8 @@
-# むすひ会事務局支援システム v0.1
+# むすひ会事務局支援システム v0.1.1
 2026-11-30 / 正式仕様書 v1.0 に基づく初期試作。
 
 ## 公開
-ZIPを展開し、このフォルダ内のファイルをGitHub Publicリポジトリのルートへ登録。Netlifyでビルドコマンドなし、公開ディレクトリ `.` として配信。HTTPS URLをSafari/Chromeで開く。実際のExcelやJSONは絶対にリポジトリへ登録しない。ローカル確認は `python -m http.server 8000` を実行し localhost:8000 を開く（file://は非推奨）。
+ZIPを展開し、このフォルダ内のファイルをGitHub Publicリポジトリのルートへ登録。GitHub Pagesで Settings → Pages → Deploy from a branch → main / (root) を設定して配信。HTTPS URLをSafari/Chromeで開く。実際のExcelやJSONは絶対にリポジトリへ登録しない。ローカル確認は `python -m http.server 8000` を実行し localhost:8000 を開く（file://は非推奨）。
 
 ## 初回操作
 1. 会員→Excel初期取込→既存の会員マスター.xlsxを選ぶ。LINE表示名一覧のみ、空行と反復見出しを除外。49名、全項目入力36名、不足13名を確認。重複候補は別人として保持し、必要なら編集で確認。
@@ -18,3 +18,10 @@ ZIPを展開し、このフォルダ内のファイルをGitHub Publicリポジ�
 
 ## 技術・制限
 Vanilla JS / IndexedDB / Service Worker / Manifest。外部ライブラリ・外部通信なし。XLSXは標準OOXMLの対象シート専用の簡易読取（暗号化、旧xls、特殊ZIP非対応）。ブラウザのDecompressionStream deflate-rawが必要。非対応端末ではPC取込→JSON移行。JSONは平文。ブラウザデータ消去や端末紛失に備え別端末に保管。出力日時は保存成功の保証ではない。複数タブ・端末で同時編集しない。開催・記録・会費は後続版の案内のみ。公開前に無料利用条件・実機動作を確認。実データは同梱しない。
+
+
+## v0.1.1
+Excelの内部ふりがな（rPh）を本文から除外。Service Workerのキャッシュ更新。既存データ形式は変更なし。
+
+## v0.1.1 アイコン更新版
+添付の赤い三つ巴紋を192・512pxに変換。Apple touch iconとfaviconを指定し、キャッシュ識別子を更新。会員管理・Excel修正・保存形式は変更なし。既存ホーム画面アイコンが更新されない場合はJSONバックアップを先に確保してから再追加を検討する。
